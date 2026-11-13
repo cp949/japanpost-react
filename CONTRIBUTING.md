@@ -5,7 +5,7 @@ This repository uses a `pnpm workspace + turbo` layout.
 ## Prerequisites
 
 - Node.js 24.11+
-- pnpm 11+
+- pnpm 12+
 - `.secrets/env` for `pnpm demo:full` and `pnpm api:check`
 
 `pnpm test`, `pnpm demo:full`, and `pnpm api:check`

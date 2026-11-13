@@ -338,11 +338,11 @@ describe("repository verification scripts", () => {
     expect(code).not.toContain("import.meta.dirname");
   });
 
-  it("개발 도구체인은 Node 24와 pnpm 11을 기준으로 한다", () => {
+  it("개발 도구체인은 Node 24와 pnpm 12를 기준으로 한다", () => {
     const rootPackageJson = readPackageJson(rootPackageJsonPath);
     const packagePackageJson = readPackageJson(packagePackageJsonPath);
 
-    expect(rootPackageJson.packageManager).toBe("pnpm@11.25.0");
+    expect(rootPackageJson.packageManager).toBe("pnpm@12.18.0");
     expect(rootPackageJson.engines?.node).toBe(">=24.11");
     expect(packagePackageJson.engines?.node).toBe(">=24.11");
   });
