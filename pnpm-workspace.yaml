@@ -13,7 +13,3 @@ overrides:
   "@microsoft/api-extractor": "^7.59.0"
   # vite와 browser-baseline이 끌어오는 esbuild의 dev server 취약점 패치 버전.
   esbuild: "^0.28.2"
-  # jsdom 30 전환은 undici 8 동반 검증이 필요하므로 현재 검증된 jsdom 29 계열을 유지한다.
-  jsdom: "^29.1.1"
-  # jsdom이 의존하는 undici 7.x를 취약점이 모두 패치된 7.29.0 이상으로 올린다.
-  undici: "^7.29.0"
