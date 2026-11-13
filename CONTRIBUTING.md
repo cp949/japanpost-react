@@ -67,21 +67,8 @@ that field is the only way to change browser compatibility. The dependency
 closure gate has a separate manifest contract: `name`, `peerDependencies`,
 `dependencies`, and `optionalDependencies`.
 
-`eslint-plugin-compat`, loaded as an oxlint JS plugin (`jsPlugins` in
-`.oxlintrc.json`), reports compatibility issues while editing or running lint,
-but its `compat/compat` rule is deliberately a warning. The build gate is
-the only enforcing check. The plugin carries `@mdn/browser-compat-data@^6.1.1`,
-while the build gate uses `^8.0.12`; they are intentionally not synchronized
-with a pnpm override because the old Chrome 80 lower bound limits the practical
-drift and the build gate remains the final verdict. Build-time
-`browserBaseline.allow` entries do not suppress lint findings; use an
-`// oxlint-disable-next-line compat/compat` comment or the plugin's `polyfills`
-setting for lint-only false positives.
-
-The rule is enabled per package through an `overrides` entry in
-`.oxlintrc.json`. A workspace package that adds a `browserslist` field needs a
-matching `src/**/*.{ts,tsx}` entry there; `tests/workspace/oxlintBrowserCompat.test.ts`
-fails when the two drift apart.
+Lint does not report browser compatibility. The build gate
+(`browser-baseline check`, run by `pnpm build`) is the only enforcing check.
 
 After editing the `browserslist` field, regenerate the package README and run the verification path:
 

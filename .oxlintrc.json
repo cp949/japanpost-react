@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "oxc", "react"],
-  "jsPlugins": ["eslint-plugin-compat"],
   "categories": {
     "correctness": "error"
   },
@@ -46,12 +45,6 @@
       "files": ["apps/demo/**/*.{ts,tsx}"],
       "rules": {
         "react/only-export-components": "warn"
-      }
-    },
-    {
-      "files": ["packages/japanpost-react/src/**/*.{ts,tsx}"],
-      "rules": {
-        "compat/compat": "warn"
       }
     }
   ]
