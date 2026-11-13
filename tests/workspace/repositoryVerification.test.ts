@@ -260,7 +260,7 @@ describe("repository verification scripts", () => {
     expect(packagePackageJson.scripts).toEqual(
       expect.objectContaining({
         release: expect.stringContaining(
-          "pnpm lint && pnpm check-types && pnpm --dir ../.. test && pnpm build && pnpm publish --access public",
+          "pnpm --dir ../.. lint && pnpm check-types && pnpm --dir ../.. test && pnpm build && pnpm publish --access public",
         ),
       }),
     );

@@ -77,7 +77,10 @@ export interface ErrorFinding {
 
 /** 게이트가 남긴 판정 하나다. kind로 갈라 읽는다. */
 export type Finding =
-  SyntaxFinding | ApiFinding | DependencyFinding | ErrorFinding;
+  | SyntaxFinding
+  | ApiFinding
+  | DependencyFinding
+  | ErrorFinding;
 
 /** 패키지 하나에 대한 검사 결과다. */
 export interface BaselineCheckResult {

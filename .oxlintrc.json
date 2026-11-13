@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "react"],
+  "jsPlugins": ["eslint-plugin-compat"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/coverage/**",
+    "**/.turbo/**",
+    "_works/**",
+    ".worktrees/**",
+    ".secrets/**",
+    "docs/**"
+  ],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "react/set-state-in-effect": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "apps/demo/**/*.{ts,tsx}",
+        "packages/japanpost-react/**/*.{ts,tsx}"
+      ],
+      "env": {
+        "browser": true
+      },
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "warn"
+      }
+    },
+    {
+      "files": ["apps/demo/**/*.{ts,tsx}"],
+      "rules": {
+        "react/only-export-components": "warn"
+      }
+    },
+    {
+      "files": ["packages/japanpost-react/src/**/*.{ts,tsx}"],
+      "rules": {
+        "compat/compat": "warn"
+      }
+    }
+  ]
+}

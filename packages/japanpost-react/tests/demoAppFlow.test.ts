@@ -593,7 +593,8 @@ describe("demo app flow", () => {
 
   it("renders a useJapanPostalCode() playground that submits structured input inline", async () => {
     let resolvePostalCodeSearch:
-      ((value: MockJsonResponse) => void) | undefined;
+      | ((value: MockJsonResponse) => void)
+      | undefined;
     const pendingPostalCodeSearchResponse = new Promise<MockJsonResponse>(
       (resolve) => {
         resolvePostalCodeSearch = resolve;
@@ -694,7 +695,8 @@ describe("demo app flow", () => {
 
   it("renders a useJapanAddress() playground that switches between postal-code and address-query modes", async () => {
     let resolvePostalCodeSearch:
-      ((value: MockJsonResponse) => void) | undefined;
+      | ((value: MockJsonResponse) => void)
+      | undefined;
     const pendingPostalCodeSearchResponse = new Promise<MockJsonResponse>(
       (resolve) => {
         resolvePostalCodeSearch = resolve;

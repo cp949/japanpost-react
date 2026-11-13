@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "check-types": "tsc --noEmit",
-    "lint": "eslint ."
+    "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@cp949/japanpost-react": "workspace:*",
