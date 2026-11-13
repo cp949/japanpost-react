@@ -65,8 +65,8 @@ other values from the client entry.
 
 ## Recommended Environment
 
-- Node.js 22+
-- pnpm 10+
+- Node.js 24.11+
+- pnpm 11+
 
 The published library's browser baseline is declared once, in the
 `browserslist` field of `packages/japanpost-react/package.json`. The build

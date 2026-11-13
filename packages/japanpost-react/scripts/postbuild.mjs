@@ -1,9 +1,9 @@
 /**
- * tsup 빌드 직후 dist 산출물을 두 가지로 손본다.
+ * tsdown 빌드 직후 dist 산출물을 두 가지로 손본다.
  *
  * 1) 모든 dist/*.es.js에서 `//# sourceMappingURL=` 주석 줄을 제거한다.
- *    - 이유 1: tsup이 treeshake: true 경로에서 이 주석을 2번 출력한다(실측).
- *      esbuild가 한 번, 그 출력에 다시 도는 rollup이 한 번 붙인다.
+ *    - 이유 1: 번들러가 이 주석을 출력하더라도 배포 맵이 없으므로 제거한다.
+ *      빌드 도구가 생성한 맵 주석은 배포 계약과 맞지 않는다.
  *    - 이유 2: .map은 package.json#files의 부정 패턴으로 npm 배포에서 빠진다.
  *      주석이 남으면 소비자 번들러가 배포본에 없는 맵을 찾는다.
  *    - 이유 3: 주석이 파일 끝에 붙으므로 제거해도 앞쪽 줄 번호가 안 바뀐다 —
@@ -12,7 +12,7 @@
  *
  * 2) dist/client.es.js에 "use client" 지시문을 붙이고, 밀려난 만큼
  *    client.es.js.map의 좌표를 보정한다.
- *    tsup의 banner 옵션으로 넣을 수 없다 — banner는 esbuild에만 전달되고,
+ *    번들러의 banner 옵션에 의존하지 않는다 —
  *    treeshake: true면 그 출력에 rollup이 한 번 더 도는데 rollup이 module
  *    최상위 지시문을 제거한다("Module level directives cause errors when
  *    bundled" 경고, 실측). 그래서 빌드 후에 붙이고 맵을 직접 민다.
@@ -85,7 +85,7 @@ async function readShiftedMapText(mapPath, lineCount) {
     // 폴백하지 않는다. 맵 없이 지시문만 붙이면 이후 모든 좌표가 조용히 1줄씩
     // 어긋난 채로 남아 게이트가 엉뚱한 원본 파일을 지목하게 된다.
     throw new Error(
-      `소스맵을 읽을 수 없다: ${mapPath}. tsup.config.ts의 sourcemap 설정을 확인한다.`,
+      `소스맵을 읽을 수 없다: ${mapPath}. tsdown.config.ts의 sourcemap 설정을 확인한다.`,
       { cause },
     );
   }

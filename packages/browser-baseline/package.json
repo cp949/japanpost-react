@@ -14,7 +14,7 @@
     "browser-baseline": "./bin/browser-baseline.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24.11"
   },
   "scripts": {
     "lint": "eslint ."

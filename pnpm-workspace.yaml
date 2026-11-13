@@ -2,16 +2,16 @@ packages:
   - apps/*
   - packages/*
 
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  esbuild: true
 
 # 전이 의존성 취약점 대응 override.
 # 각 항목은 상위 패키지가 패치 버전을 직접 채택하면 제거할 수 있다.
 overrides:
-  # tsup의 optional peer로 설치되는 api-extractor 7.57.x가 취약한 lodash 4.17.x를 의존한다.
+  # 선언 파일 도구가 의존하는 api-extractor 7.57.x가 취약한 lodash 4.17.x를 의존한다.
   # 7.59.0부터 lodash 의존성 자체가 사라져 GHSA-r5fr-rjxr-66jc, GHSA-f23m-r3pf-42rh를 회피한다.
   "@microsoft/api-extractor": "^7.59.0"
-  # vite와 tsup이 끌어오는 esbuild 0.27.x의 dev server 임의 파일 읽기(GHSA-g7r4-m6w7-qqqr) 패치 버전.
+  # vite와 browser-baseline이 끌어오는 esbuild의 dev server 취약점 패치 버전.
   esbuild: "^0.28.2"
   # jsdom 30 전환은 undici 8 동반 검증이 필요하므로 현재 검증된 jsdom 29 계열을 유지한다.
   jsdom: "^29.1.1"

@@ -10,9 +10,9 @@ const packagePackageJsonPath = path.join(
   "packages/japanpost-react/package.json",
 );
 const contributingPath = path.join(repoRoot, "CONTRIBUTING.md");
-const tsupConfigPath = path.join(
+const tsdownConfigPath = path.join(
   repoRoot,
-  "packages/japanpost-react/tsup.config.ts",
+  "packages/japanpost-react/tsdown.config.ts",
 );
 const syntaxGatePath = path.join(
   repoRoot,
@@ -42,10 +42,14 @@ function collectBrowserBaselinePaths(): string[] {
 function readPackageJson(packageJsonPath: string): {
   scripts?: Record<string, string>;
   browserslist?: string[];
+  packageManager?: string;
+  engines?: { node?: string };
 } {
   return JSON.parse(fs.readFileSync(packageJsonPath, "utf8")) as {
     scripts?: Record<string, string>;
     browserslist?: string[];
+    packageManager?: string;
+    engines?: { node?: string };
   };
 }
 
@@ -263,7 +267,7 @@ describe("repository verification scripts", () => {
   });
 
   it("브라우저 지원 기준선의 정본은 package.json#browserslist 하나다", () => {
-    const tsupConfig = readText(tsupConfigPath);
+    const tsdownConfig = readText(tsdownConfigPath);
     const syntaxGate = readText(syntaxGatePath);
     const packagePackageJson = readPackageJson(packagePackageJsonPath);
 
@@ -272,8 +276,8 @@ describe("repository verification scripts", () => {
 
     // 소비자는 파생만 한다. 리터럴이 다시 들어오면 정본이 둘이 된다.
     // 설명용 주석까지 잡지 않도록 코드 영역만 본다.
-    expect(codeRegionOf(tsupConfig)).toContain("loadBaseline(");
-    expect(codeRegionOf(tsupConfig)).not.toMatch(
+    expect(codeRegionOf(tsdownConfig)).toContain("loadBaseline(");
+    expect(codeRegionOf(tsdownConfig)).not.toMatch(
       /target\s*=\s*["'`](es|chrome)/,
     );
     expect(codeRegionOf(syntaxGate)).not.toContain("SYNTAX_TARGET");
@@ -325,16 +329,22 @@ describe("repository verification scripts", () => {
     expect(declaring).toEqual(["packages/japanpost-react/package.json"]);
   });
 
-  it("tsup 설정은 번들 출력 위치에 기대지 않고 자기 경로를 구한다", () => {
-    const tsupConfig = readText(tsupConfigPath);
+  it("tsdown 설정은 번들 출력 위치에 기대지 않고 자기 경로를 구한다", () => {
+    const tsdownConfig = readText(tsdownConfigPath);
 
-    // bundle-require는 원본 소스마다 import.meta.url을 원본 경로로 주입한다.
-    // import.meta.dirname은 주입 대상이 아니라서 번들 파일이 원본 옆에 쓰인다는
-    // 현재 기본 출력 규칙에만 기댄다. 근거를 적은 주석 자체는 검사에서 빠져야 한다.
-    const code = codeRegionOf(tsupConfig);
+    const code = codeRegionOf(tsdownConfig);
 
     expect(code).toContain("fileURLToPath(import.meta.url)");
     expect(code).not.toContain("import.meta.dirname");
+  });
+
+  it("개발 도구체인은 Node 24와 pnpm 11을 기준으로 한다", () => {
+    const rootPackageJson = readPackageJson(rootPackageJsonPath);
+    const packagePackageJson = readPackageJson(packagePackageJsonPath);
+
+    expect(rootPackageJson.packageManager).toBe("pnpm@11.25.0");
+    expect(rootPackageJson.engines?.node).toBe(">=24.11");
+    expect(packagePackageJson.engines?.node).toBe(">=24.11");
   });
 
   it("CONTRIBUTING이 caniuse-lite 수동 갱신 경로를 안내한다", () => {

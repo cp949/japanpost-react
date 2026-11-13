@@ -6,5 +6,5 @@
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["tsup.config.ts", "vitest.config.ts"]
+  "include": ["tsdown.config.ts", "vitest.config.ts"]
 }
