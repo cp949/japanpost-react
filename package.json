@@ -36,11 +36,11 @@
   },
   "devDependencies": {
     "@repo/browser-baseline": "workspace:*",
-    "acorn": "^8.18.0",
+    "acorn": "^8.19.0",
     "eslint-plugin-compat": "7.0.2",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",
-    "turbo": "^2.10.11",
+    "turbo": "^2.11.11",
     "typescript": "6.0.2",
     "vitest": "^4.1.11"
   },
