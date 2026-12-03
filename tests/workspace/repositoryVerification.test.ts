@@ -342,7 +342,7 @@ describe("repository verification scripts", () => {
     const rootPackageJson = readPackageJson(rootPackageJsonPath);
     const packagePackageJson = readPackageJson(packagePackageJsonPath);
 
-    expect(rootPackageJson.packageManager).toBe("pnpm@12.18.0");
+    expect(rootPackageJson.packageManager).toBe("pnpm@12.26.0");
     expect(rootPackageJson.engines?.node).toBe(">=24.11");
     expect(packagePackageJson.engines?.node).toBe(">=24.11");
   });
