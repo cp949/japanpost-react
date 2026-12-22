@@ -4,10 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { createScanner } from "@repo/browser-baseline";
+import { buildCompatIndex, createScanner } from "@repo/browser-baseline";
 
 /** 계약의 현재 하한이다. 정본에서 파생되는지는 browserBaseline.test.ts가 검증한다. */
-const scanner = createScanner({ minChrome: 80 });
+const minChrome = 80;
+const scanner = createScanner({ minChrome });
 
 /** 소스를 스캔해 위반 이름만 정렬해 돌려준다. */
 function names(source: string, fileName = "dist/index.es.js"): string[] {
@@ -31,9 +32,9 @@ describe("브라우저 하한에 맞는 스캐너를 생성한다", () => {
   });
 
   it("indexSize는 색인 세 갈래 크기의 합이다", () => {
-    // "진단·테스트용"이라 선언만 해두고 아무도 읽지 않았다.
-    // globals 14 + statics 2752 + members 201 = 2967(minChrome 80 실측치).
-    expect(scanner.indexSize).toBe(2967);
+    const { globals, statics, members } = buildCompatIndex({ minChrome });
+
+    expect(scanner.indexSize).toBe(globals.size + statics.size + members.size);
   });
 });
 
