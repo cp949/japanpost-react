@@ -38,5 +38,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test packed package with React 18 and 19
+        run: pnpm test:package:consumer
+
       - name: Check generated package README
         run: pnpm readme:package:check

@@ -231,12 +231,13 @@ describe("repository verification scripts", () => {
       expect.objectContaining({
         test: "node ./scripts/test.mjs",
         "test:package": "pnpm --filter @cp949/japanpost-react test",
+        "test:package:consumer": "node ./scripts/test-package-consumer.mjs",
       }),
     );
     expect(rootPackageJson.scripts).not.toHaveProperty("verify:release");
   });
 
-  it("runs the root repository verification path before release-it publishes", () => {
+  it("verifies the packed package in CI and before release-it publishes", () => {
     const rootPackageJson = readPackageJson(rootPackageJsonPath);
     const releaseItConfig = JSON.parse(readText(releaseItConfigPath)) as {
       hooks?: Record<string, string>;
@@ -248,8 +249,11 @@ describe("repository verification scripts", () => {
       }),
     );
     expect(releaseItConfig.hooks?.["before:init"]).toContain(
-      "pnpm lint && pnpm check-types && pnpm test && pnpm build --force",
+      "pnpm lint && pnpm check-types && pnpm test && pnpm build --force && pnpm test:package:consumer",
     );
+    expect(
+      readText(path.join(repoRoot, ".github/workflows/readme-package-check.yml")),
+    ).toContain("run: pnpm test:package:consumer");
   });
 
   it("브라우저 지원 기준선의 정본은 package.json#browserslist 하나다", () => {

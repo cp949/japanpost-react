@@ -47,6 +47,11 @@ When you only need the package unit tests without rebuilding artifacts:
 pnpm test:package:unit
 ```
 
+Run `pnpm test:package:consumer` to build and pack the package, then install the
+tarball in isolated React 18 and React 19 projects. It checks types and runs
+a postal-code lookup through both package entrypoints. CI and the release hook
+run this check.
+
 For demo-only import or alias changes, this focused check keeps the local Vite
 app's type-resolution path honest:
 

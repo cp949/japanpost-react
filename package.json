@@ -28,6 +28,7 @@
     "test": "node ./scripts/test.mjs",
     "test:package": "pnpm --filter @cp949/japanpost-react test",
     "test:package:unit": "pnpm --filter @cp949/japanpost-react test:unit",
+    "test:package:consumer": "node ./scripts/test-package-consumer.mjs",
     "lint": "turbo run lint && oxlint scripts tests",
     "lint:fix": "oxlint --fix apps packages scripts tests",
     "format": "oxfmt --write .",

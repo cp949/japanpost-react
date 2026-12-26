@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/release-it@21/schema/release-it.json",
   "hooks": {
-    "before:init": "cd ../.. && pnpm readme:package:check && pnpm lint && pnpm check-types && pnpm test && pnpm build --force",
+    "before:init": "cd ../.. && pnpm readme:package:check && pnpm lint && pnpm check-types && pnpm test && pnpm build --force && pnpm test:package:consumer",
     "after:bump": "git add --update ../../CHANGELOG.md"
   },
   "git": {

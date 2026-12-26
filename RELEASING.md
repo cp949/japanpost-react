@@ -39,7 +39,7 @@ pnpm release-it
 
 release-it이 수행하는 순서:
 
-1. `before:init` hook — 루트에서 `readme:package:check`, `lint`, `check-types`, `test`, `build --force`를 차례로 실행한다. 하나라도 실패하면 중단한다.
+1. `before:init` hook에서 루트의 `readme:package:check`, `lint`, `check-types`, `test`, `build --force`, `test:package:consumer`를 차례로 실행한다. 마지막 명령은 배포용 tarball을 React 18·19에 각각 설치해 검사한다. 하나라도 실패하면 중단한다.
 2. 버전 선택 프롬프트 → `packages/japanpost-react/package.json`의 `version`을 올린다.
 3. 루트 `CHANGELOG.md`의 `[Unreleased]` 항목을 `[<version>] - <날짜>` 섹션으로 옮기고, 빈 `[Unreleased]`를 다시 둔다.
 4. 변경 파일을 stage한다. `packages/japanpost-react` 범위는 `git add . --update`로, 루트 `CHANGELOG.md`는 `after:bump` hook이 stage한다.
