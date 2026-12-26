@@ -2,8 +2,13 @@ packages:
   - apps/*
   - packages/*
 
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  esbuild: true
+
+# pnpm 12 전환 당시 lockfile에 이미 포함된 버전이다.
+minimumReleaseAgeExclude:
+  - "lru-cache@11.6.8"
+  - "tsdown@0.23.13"
 
 # 전이 의존성 취약점 대응 override.
 # 각 항목은 상위 패키지가 패치 버전을 직접 채택하면 제거할 수 있다.
