@@ -2,7 +2,7 @@
  * 브라우저 지원 계약의 정본을 읽어 소비자별 파생값을 만든다.
  *
  * 정본은 package.json의 browserslist 필드 하나뿐이다.
- * 빌드 타깃(tsup), 문법 게이트, 런타임 API 게이트, README 생성이 모두
+ * 빌드 타깃(tsdown), 문법 게이트, 런타임 API 게이트, README 생성이 모두
  * 이 module을 거쳐 같은 값을 본다.
  *
  * cwd에 의존하지 않는다. 호출부가 packageDir을 명시한다 —

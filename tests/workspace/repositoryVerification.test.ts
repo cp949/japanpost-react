@@ -14,9 +14,9 @@ const releaseItConfigPath = path.join(
   "packages/japanpost-react/.release-it.json",
 );
 const contributingPath = path.join(repoRoot, "CONTRIBUTING.md");
-const tsupConfigPath = path.join(
+const tsdownConfigPath = path.join(
   repoRoot,
-  "packages/japanpost-react/tsup.config.ts",
+  "packages/japanpost-react/tsdown.config.ts",
 );
 const syntaxGatePath = path.join(
   repoRoot,
@@ -253,7 +253,7 @@ describe("repository verification scripts", () => {
   });
 
   it("브라우저 지원 기준선의 정본은 package.json#browserslist 하나다", () => {
-    const tsupConfig = readText(tsupConfigPath);
+    const tsdownConfig = readText(tsdownConfigPath);
     const syntaxGate = readText(syntaxGatePath);
     const packagePackageJson = readPackageJson(packagePackageJsonPath);
 
@@ -262,8 +262,10 @@ describe("repository verification scripts", () => {
 
     // 소비자는 파생만 한다. 리터럴이 다시 들어오면 정본이 둘이 된다.
     // 설명용 주석까지 잡지 않도록 코드 영역만 본다.
-    expect(codeRegionOf(tsupConfig)).toContain("loadBaseline(");
-    expect(codeRegionOf(tsupConfig)).not.toMatch(/target\s*=\s*["'`](es|chrome)/);
+    expect(codeRegionOf(tsdownConfig)).toContain("loadBaseline(");
+    expect(codeRegionOf(tsdownConfig)).not.toMatch(
+      /target\s*=\s*["'`](es|chrome)/,
+    );
     expect(codeRegionOf(syntaxGate)).not.toContain("SYNTAX_TARGET");
     expect(codeRegionOf(syntaxGate)).not.toMatch(BASELINE_LITERAL);
   });
@@ -311,16 +313,11 @@ describe("repository verification scripts", () => {
     expect(declaring).toEqual(["packages/japanpost-react/package.json"]);
   });
 
-  it("tsup 설정은 번들 출력 위치에 기대지 않고 자기 경로를 구한다", () => {
-    const tsupConfig = readText(tsupConfigPath);
-
-    // bundle-require는 원본 소스마다 import.meta.url을 원본 경로로 주입한다.
-    // import.meta.dirname은 주입 대상이 아니라서 번들 파일이 원본 옆에 쓰인다는
-    // 현재 기본 출력 규칙에만 기댄다. 근거를 적은 주석 자체는 검사에서 빠져야 한다.
-    const code = codeRegionOf(tsupConfig);
+  it("tsdown 설정은 설정 파일 위치에서 브라우저 기준선을 읽는다", () => {
+    const code = codeRegionOf(readText(tsdownConfigPath));
 
     expect(code).toContain("fileURLToPath(import.meta.url)");
-    expect(code).not.toContain("import.meta.dirname");
+    expect(code).toContain("loadBaseline(packageDir)");
   });
 
   it("CONTRIBUTING이 caniuse-lite 수동 갱신 경로를 안내한다", () => {

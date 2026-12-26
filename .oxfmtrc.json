@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "packages/japanpost-react/README.md",
+    "packages/japanpost-react/README.ko.md",
+    "packages/japanpost-react/docs/README.*.md",
+    "tests/workspace/fixtures/"
+  ]
+}

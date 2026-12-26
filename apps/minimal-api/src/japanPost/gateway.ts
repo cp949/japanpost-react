@@ -76,7 +76,7 @@ export function createJapanPostGateway({
         headers: {
           authorization: `Bearer ${token}`,
           "content-type": "application/json",
-          ...(init.headers ?? {}),
+          ...init.headers,
         },
         signal: timeout.signal,
       });

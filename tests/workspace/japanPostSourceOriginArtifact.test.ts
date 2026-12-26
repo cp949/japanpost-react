@@ -7,9 +7,8 @@ import { describe, expect, it } from "vitest";
 /**
  * japanpost-react의 실제 client 산출물과 소스맵이 함께 이동했는지 검증한다.
  *
- * postbuild가 use client 지시문을 앞에 붙일 때 맵의 생성 줄도 같은 수만큼
- * 밀어야 한다. 여기서는 생산 postbuild의 구현을 가져오지 않고, 독립적인
- * 줄 수 계산과 자연 대조군(index 맵)으로 그 산출물 계약을 확인한다.
+ * client의 use client 지시문이 차지하는 줄은 소스맵에서 비워 둔다.
+ * 지시문이 없는 index 맵과 비교해 생성 줄 보정량을 검증한다.
  */
 const packageDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -43,6 +42,15 @@ function countLines(text: string): number {
 }
 
 describe("japanpost-react 산출물 source-origin 보정", () => {
+  it.each(["index", "client"])(
+    "%s 산출물은 배포에서 빠지는 맵을 참조하지 않는다",
+    (entry) => {
+      expect(readRequiredDistFile(`${entry}.es.js`)).not.toContain(
+        "//# sourceMappingURL=",
+      );
+    },
+  );
+
   it("use client 지시문만큼 client 맵의 생성 줄을 보정한다", () => {
     const clientSource = readRequiredDistFile("client.es.js");
     const clientMap = JSON.parse(readRequiredDistFile("client.es.js.map"));
