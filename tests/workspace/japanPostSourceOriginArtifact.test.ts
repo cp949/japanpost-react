@@ -51,6 +51,12 @@ describe("japanpost-react 산출물 source-origin 보정", () => {
     },
   );
 
+  it("client 타입 선언에 use client 지시문을 넣지 않는다", () => {
+    expect(readRequiredDistFile("client.d.ts")).not.toMatch(
+      /^["']use client["'];?/m,
+    );
+  });
+
   it("use client 지시문만큼 client 맵의 생성 줄을 보정한다", () => {
     const clientSource = readRequiredDistFile("client.es.js");
     const clientMap = JSON.parse(readRequiredDistFile("client.es.js.map"));

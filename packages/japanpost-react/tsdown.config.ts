@@ -32,6 +32,6 @@ export default defineConfig([
     ...shared,
     entry: { client: "src/client.ts" },
     clean: false,
-    banner: '"use client";',
+    banner: { js: '"use client";' },
   },
 ]);
