@@ -7,6 +7,8 @@ Versioning for published package releases where applicable.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-10-17
+
 - Breaking change: raised the minimum supported Node.js version to 24.18
   (`engines.node` is now `>=24.18`). Runtime code and peer dependencies are
   unchanged.
