@@ -46,10 +46,14 @@ function collectBrowserBaselinePaths(): string[] {
 function readPackageJson(packageJsonPath: string): {
   scripts?: Record<string, string>;
   browserslist?: string[];
+  packageManager?: string;
+  engines?: { node?: string };
 } {
   return JSON.parse(fs.readFileSync(packageJsonPath, "utf8")) as {
     scripts?: Record<string, string>;
     browserslist?: string[];
+    packageManager?: string;
+    engines?: { node?: string };
   };
 }
 
@@ -101,8 +105,26 @@ function collectPackageJsonPaths(dir: string, into: string[] = []): string[] {
  * 이 위치가 아니면 "/"는 나눗셈 연산자로 본다.
  */
 const REGEX_ALLOWED_BEFORE = new Set([
-  "(", ",", "=", ":", "[", "!", "&", "|", "?", "{", "}", ";",
-  "+", "-", "*", "%", "~", "^", "<", ">",
+  "(",
+  ",",
+  "=",
+  ":",
+  "[",
+  "!",
+  "&",
+  "|",
+  "?",
+  "{",
+  "}",
+  ";",
+  "+",
+  "-",
+  "*",
+  "%",
+  "~",
+  "^",
+  "<",
+  ">",
 ]);
 
 /** 문자열 리터럴 하나의 길이를 잰다. 이스케이프를 건너뛴다. */
@@ -252,7 +274,9 @@ describe("repository verification scripts", () => {
       "pnpm lint && pnpm check-types && pnpm test && pnpm build --force && pnpm test:package:consumer",
     );
     expect(
-      readText(path.join(repoRoot, ".github/workflows/readme-package-check.yml")),
+      readText(
+        path.join(repoRoot, ".github/workflows/readme-package-check.yml"),
+      ),
     ).toContain("run: pnpm test:package:consumer");
   });
 
@@ -296,7 +320,9 @@ describe("repository verification scripts", () => {
 
   it("워크스페이스에서 browserslist를 선언하는 package.json은 정본 하나뿐이다", () => {
     const declaring = collectPackageJsonPaths(repoRoot)
-      .filter((filePath) => readPackageJson(filePath).browserslist !== undefined)
+      .filter(
+        (filePath) => readPackageJson(filePath).browserslist !== undefined,
+      )
       .map((filePath) => path.relative(repoRoot, filePath))
       // tests/workspace/fixtures/browser-baseline/의 fixture package.json들은
       // 검사 대상 packageDir을 흉내 내려고 저마다 browserslist를 선언한다.
@@ -322,6 +348,15 @@ describe("repository verification scripts", () => {
 
     expect(code).toContain("fileURLToPath(import.meta.url)");
     expect(code).toContain("loadBaseline(packageDir)");
+  });
+
+  it("개발 도구체인은 Node 24와 pnpm 12를 기준으로 한다", () => {
+    const rootPackageJson = readPackageJson(rootPackageJsonPath);
+    const packagePackageJson = readPackageJson(packagePackageJsonPath);
+
+    expect(rootPackageJson.packageManager).toBe("pnpm@12.31.0");
+    expect(rootPackageJson.engines?.node).toBe(">=24.18");
+    expect(packagePackageJson.engines?.node).toBe(">=24.18");
   });
 
   it("CONTRIBUTING이 caniuse-lite 수동 갱신 경로를 안내한다", () => {
@@ -351,7 +386,7 @@ describe("codeRegionOf", () => {
   it("주석 안의 기준선 리터럴은 코드 영역에 남기지 않는다", () => {
     const source = [
       '// 예: "chrome80" -> 80',
-      "/* 이전 구현은 \"es2019\"를 상수로 썼다 */",
+      '/* 이전 구현은 "es2019"를 상수로 썼다 */',
       "const target = readTarget();",
     ].join("\n");
 
@@ -365,7 +400,8 @@ describe("codeRegionOf", () => {
   });
 
   it("문자열 안의 슬래시 두 개를 주석으로 보지 않는다", () => {
-    const source = 'const url = "https://example.com"; const target = "chrome80";';
+    const source =
+      'const url = "https://example.com"; const target = "chrome80";';
 
     expect(codeRegionOf(source)).toMatch(BASELINE_LITERAL);
   });
@@ -375,7 +411,7 @@ describe("codeRegionOf", () => {
 
     expect(codeRegionOf(source)).toMatch(BASELINE_LITERAL);
   });
-it("실제 게이트 파일에서 코드는 남기고 주석만 지운다", () => {
+  it("실제 게이트 파일에서 코드는 남기고 주석만 지운다", () => {
     const code = codeRegionOf(readText(syntaxGatePath));
 
     expect(code).toContain("export async function findFirstSyntaxDivergence");

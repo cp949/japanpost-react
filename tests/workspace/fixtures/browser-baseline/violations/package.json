@@ -2,10 +2,15 @@
   "name": "fixture-browser-baseline-violations",
   "version": "0.0.0",
   "private": true,
-  "browserslist": ["chrome >= 80"],
+  "browserslist": [
+    "chrome >= 80"
+  ],
   "exports": {
     ".": {
       "import": "./bundle/index.mjs"
     }
+  },
+  "dependencies": {
+    "bundled-runtime-dep": "*"
   }
 }

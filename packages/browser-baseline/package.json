@@ -4,10 +4,21 @@
   "private": true,
   "type": "module",
   "license": "ISC",
-  "exports": { ".": { "types": "./src/index.d.mts", "import": "./src/index.mjs" } },
-  "bin": { "browser-baseline": "./bin/browser-baseline.mjs" },
-  "engines": { "node": ">=24.18" },
-  "scripts": { "lint": "oxlint ." },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "browser-baseline": "./bin/browser-baseline.mjs"
+  },
+  "engines": {
+    "node": ">=24.18"
+  },
+  "scripts": {
+    "lint": "oxlint ."
+  },
   "dependencies": {
     "@mdn/browser-compat-data": "^8.1.14",
     "acorn": "^8.19.2",

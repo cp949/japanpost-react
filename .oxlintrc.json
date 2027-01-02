@@ -5,7 +5,33 @@
     "correctness": "error"
   },
   "ignorePatterns": ["tests/workspace/fixtures/"],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ]
+  },
   "overrides": [
+    {
+      "files": [
+        "apps/demo/**/*.{ts,tsx}",
+        "packages/japanpost-react/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "error"
+      }
+    },
+    {
+      "files": ["apps/demo/**/*.{ts,tsx}"],
+      "rules": {
+        "react/only-export-components": "warn"
+      }
+    },
     {
       "files": [
         "apps/demo/src/components/JapanAddressSearchDialog/JapanAddressSearchDialog.tsx"
